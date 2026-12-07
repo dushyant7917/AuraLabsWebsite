@@ -108,3 +108,21 @@ body {
     display: none;
   }
 }
+
+/* Soft dark backing that keeps background twinkles from showing behind text.
+   The element must not create its own stacking context, so that every backing
+   paints below all text and never covers a neighbouring block. */
+.text-shield {
+  position: relative;
+}
+
+.text-shield::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 1.5rem;
+  background: var(--color-ink);
+  box-shadow: 0 0 24px 16px var(--color-ink);
+  pointer-events: none;
+}

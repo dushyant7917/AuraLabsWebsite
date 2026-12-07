@@ -29,21 +29,21 @@ const apps: App[] = [
 
 export default function Apps() {
   return (
-    <section id="apps" className="relative px-6 py-28">
+    <section id="products" className="relative px-6 py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-16 max-w-xl">
+        <div className="text-shield mb-16 max-w-xl">
           <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
             A small, focused portfolio
           </h2>
           <p className="mt-4 text-white/60">
-            Every app we ship is thoughtfully designed and built to do its job well.
+            Every product we ship is thoughtfully designed and built to do its job well.
           </p>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2">
           {apps.map((app) => {
             const Card = (
-              <div className="glow-card group h-full rounded-3xl border border-white/10 bg-white/3 p-8 transition-colors hover:bg-white/5">
+              <div className="glow-card group h-full rounded-3xl border border-white/10 bg-surface p-8 transition-colors hover:bg-surface-2">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     {app.logo ? (
