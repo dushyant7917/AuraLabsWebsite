@@ -1,14 +1,9 @@
 import type { SignupErrorCode, SignupUser } from "../../lib/signup/api";
 
-export type SignupErrorKey = SignupErrorCode | "invalid_phone" | "invalid_otp" | "google_failed" | "config_missing";
-
 // Every user-facing string of the flow, so each app/language supplies its own.
 export type SignupCopy = {
-  googleTitle: string;
-  googleSubtitle: string;
-  checkingAccount: string;
   phoneTitle: string;
-  phoneSubtitle: (email: string) => string;
+  phoneSubtitle: string;
   phonePlaceholder: string;
   sendOtp: string;
   sendingOtp: string;
@@ -20,7 +15,15 @@ export type SignupCopy = {
   changeNumber: string;
   resendOtp: string;
   resendIn: (seconds: number) => string;
-  errors: Record<SignupErrorKey, string>;
+  errors: Record<SignupErrorCode, string>;
 };
 
-export type SignupResult = { user: SignupUser; isNew: boolean };
+export type SignupResult = { user: SignupUser; isNew: boolean; phone: string };
+
+// Funnel steps, for the host app's analytics.
+export type SignupEvent =
+  | { type: "phone_entered" }
+  | { type: "otp_sent"; resend: boolean }
+  | { type: "otp_send_failed"; resend: boolean; reason: string }
+  | { type: "otp_verified"; isNew: boolean }
+  | { type: "otp_verification_failed"; reason: string };

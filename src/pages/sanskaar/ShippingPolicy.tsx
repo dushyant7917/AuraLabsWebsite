@@ -6,7 +6,7 @@ export default function ShippingPolicy() {
     <SanskaarLayout title="Shipping Policy">
       <PolicySection title="1. Digital service">
         <p>
-          Sanskaar is a digital app. Subscriptions and in-app content are delivered
+          Sanskar is a digital app. Subscriptions and in-app content are delivered
           electronically once payment is confirmed. No physical goods are shipped, so no
           postal or courier delivery applies.
         </p>
@@ -35,7 +35,7 @@ export default function ShippingPolicy() {
           <a href={`mailto:${SANSKAAR_SUPPORT_EMAIL}`} className="text-gold-light hover:underline">
             {SANSKAAR_SUPPORT_EMAIL}
           </a>{" "}
-          for any questions about access to Sanskaar.
+          for any questions about access to Sanskar.
         </p>
       </PolicySection>
     </SanskaarLayout>

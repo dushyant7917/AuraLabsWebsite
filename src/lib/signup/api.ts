@@ -1,4 +1,6 @@
-// Backend client for the phone-OTP signup flow. App-agnostic: the caller decides
+import { requestJson } from "../http";
+
+// Backend client for phone-OTP sign-in. App-agnostic: the caller decides
 // `appName` and base URL. Errors carry a code, never UI text, so any language can map them.
 
 export type SignupErrorCode = "otp_invalid" | "otp_expired" | "otp_not_found" | "network" | "unknown";
@@ -23,10 +25,10 @@ export type SignupUser = {
 };
 
 export type CreateUserInput = {
-  name?: string;
   email: string;
   countryCode: string;
   phone: string;
+  metadata?: Record<string, unknown>;
 };
 
 type ApiEnvelope<T> = { data?: T; error?: string };
@@ -35,17 +37,12 @@ export function createSignupApi({ baseUrl, appName }: { baseUrl: string; appName
   const root = baseUrl.replace(/\/+$/, "");
 
   async function request<T>(path: string, init?: RequestInit): Promise<{ status: number; body: ApiEnvelope<T> }> {
-    let res: Response;
     try {
-      res = await fetch(`${root}${path}`, {
-        ...init,
-        headers: { "Content-Type": "application/json", ...init?.headers },
-      });
+      const { status, body } = await requestJson<ApiEnvelope<T>>(`${root}${path}`, init);
+      return { status, body: body ?? {} };
     } catch {
       throw new SignupError("network");
     }
-    const body = (await res.json().catch(() => ({}))) as ApiEnvelope<T>;
-    return { status: res.status, body };
   }
 
   return {
@@ -71,25 +68,19 @@ export function createSignupApi({ baseUrl, appName }: { baseUrl: string; appName
       }
     },
 
-    // Returns null when no user exists for this email.
-    async findUserByEmail(email: string): Promise<SignupUser | null> {
-      const query = new URLSearchParams({ app_name: appName, email });
-      const { status, body } = await request<SignupUser>(`/users/by-email?${query}`);
+    // Returns null when no user exists for this phone.
+    async findUserByPhone(countryCode: string, phone: string): Promise<SignupUser | null> {
+      const query = new URLSearchParams({ app_name: appName, country_code: countryCode, phone });
+      const { status, body } = await request<SignupUser>(`/users/by-phone?${query}`);
       if (status === 404) return null;
       if (status !== 200 || !body.data) throw new SignupError("unknown", body.error);
       return body.data;
     },
 
-    async createUser({ name, email, countryCode, phone }: CreateUserInput): Promise<SignupUser> {
+    async createUser({ email, countryCode, phone, metadata }: CreateUserInput): Promise<SignupUser> {
       const { status, body } = await request<SignupUser>("/users", {
         method: "POST",
-        body: JSON.stringify({
-          app_name: appName,
-          name: name || undefined,
-          email,
-          country_code: countryCode,
-          phone,
-        }),
+        body: JSON.stringify({ app_name: appName, email, country_code: countryCode, phone, metadata }),
       });
       if (status !== 201 || !body.data) throw new SignupError("unknown", body.error);
       return body.data;

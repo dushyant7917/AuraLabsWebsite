@@ -1,3 +1,5 @@
+import { sleep } from "./sleep";
+
 type Fbq = {
   (...args: unknown[]): void;
   callMethod?: (...args: unknown[]) => void;
@@ -46,4 +48,19 @@ export function initMetaPixel(pixelId?: string) {
 // Standard "sign up" event. Safe no-op if the pixel isn't loaded.
 export function trackCompleteRegistration() {
   window.fbq?.("track", "CompleteRegistration");
+}
+
+// True once Meta's script has actually loaded (an ad blocker can stop it).
+export async function waitForMetaPixel(timeoutMs = 5000): Promise<boolean> {
+  const deadline = Date.now() + timeoutMs;
+  while (!window.fbq?.callMethod) {
+    if (!window.fbq || Date.now() > deadline) return false;
+    await sleep(200);
+  }
+  return true;
+}
+
+// `eventId` lets Meta match this with the same event sent by a server.
+export function trackPaymentEvent(name: "StartTrial" | "Purchase", data: Record<string, unknown>, eventId: string) {
+  window.fbq?.("track", name, data, { eventID: eventId });
 }

@@ -2,7 +2,7 @@ import SanskaarLayout, { PolicySection } from "../../components/sanskaar/Sanskaa
 import { COMPANY_NAME, SANSKAAR_SUPPORT_EMAIL } from "../../components/sanskaar/config";
 
 const DELETION_MAILTO = `mailto:${SANSKAAR_SUPPORT_EMAIL}?subject=${encodeURIComponent(
-  "Sanskaar account deletion request",
+  "Sanskar account deletion request",
 )}`;
 
 export default function DataDeletion() {
@@ -10,7 +10,7 @@ export default function DataDeletion() {
     <SanskaarLayout title="Data Deletion">
       <PolicySection title="1. Request deletion of your account and data">
         <p>
-          You can ask {COMPANY_NAME} to delete your Sanskaar account and the personal information
+          You can ask {COMPANY_NAME} to delete your Sanskar account and the personal information
           linked to it at any time. To do so, follow these steps:
         </p>
         <ol className="list-decimal space-y-2 pl-5">
@@ -19,7 +19,7 @@ export default function DataDeletion() {
             <a href={DELETION_MAILTO} className="text-gold-light hover:underline">
               {SANSKAAR_SUPPORT_EMAIL}
             </a>{" "}
-            with the subject "Sanskaar account deletion request".
+            with the subject "Sanskar account deletion request".
           </li>
           <li>
             Send the request from the email address linked to your account, or include the phone
@@ -43,7 +43,7 @@ export default function DataDeletion() {
       <PolicySection title="2. What gets deleted">
         <ul className="list-disc space-y-2 pl-5">
           <li>Your account profile, including your name, phone number and email.</li>
-          <li>Login identifiers, such as your linked Google account details.</li>
+          <li>Login identifiers, such as your phone number used to sign in.</li>
           <li>Your app activity and preferences.</li>
           <li>Support messages you have sent us, where we no longer need them.</li>
         </ul>
@@ -61,7 +61,7 @@ export default function DataDeletion() {
       <PolicySection title="4. How long it takes">
         <p>
           We process deletion requests within 30 days of confirming your identity. Deleting
-          your account ends your access to Sanskaar and cannot be undone. If you have an active
+          your account ends your access to Sanskar and cannot be undone. If you have an active
           subscription, it will stop with your account; see our{" "}
           <a href="/sanskaar/refunds-and-cancellation" className="text-gold-light hover:underline">
             Refunds & Cancellation

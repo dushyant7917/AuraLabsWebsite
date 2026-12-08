@@ -10,7 +10,7 @@ export default function SanskaarContact() {
     <SanskaarLayout title="Contact" showLastUpdated={false}>
       <div className="text-center">
         <p className="text-white/60">
-          Have a question about Sanskaar? Give us a call or message us on WhatsApp.
+          Have a question about Sanskar? Give us a call or message us on WhatsApp.
         </p>
 
         <p className="mt-10 font-display text-3xl font-semibold tracking-tight sm:text-4xl">

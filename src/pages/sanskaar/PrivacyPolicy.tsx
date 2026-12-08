@@ -7,7 +7,7 @@ export default function PrivacyPolicy() {
       <PolicySection title="1. Who we are">
         <p>
           This policy explains how {COMPANY_NAME} collects, uses and protects your personal
-          information when you use the Sanskaar app. By using Sanskaar, you agree to the
+          information when you use the Sanskar app. By using Sanskar, you agree to the
           practices described here.
         </p>
       </PolicySection>
@@ -37,7 +37,7 @@ export default function PrivacyPolicy() {
         <ul className="list-disc space-y-2 pl-5">
           <li>To create and manage your account and subscription.</li>
           <li>To process payments, renewals, refunds and cancellations.</li>
-          <li>To provide, personalise and improve Sanskaar features.</li>
+          <li>To provide, personalise and improve Sanskar features.</li>
           <li>To send service messages, such as receipts, renewal reminders and security alerts.</li>
           <li>To respond to support requests and to meet legal obligations.</li>
         </ul>
@@ -72,7 +72,7 @@ export default function PrivacyPolicy() {
       <PolicySection title="7. Your rights">
         <p>
           You can access, correct or request deletion of your personal information, request
-          deletion of your Sanskaar account, and withdraw consent for optional processing. To do
+          deletion of your Sanskar account, and withdraw consent for optional processing. To do
           so, email us at{" "}
           <a href={`mailto:${SANSKAAR_SUPPORT_EMAIL}`} className="text-gold-light hover:underline">
             {SANSKAAR_SUPPORT_EMAIL}
@@ -83,7 +83,7 @@ export default function PrivacyPolicy() {
 
       <PolicySection title="8. Children">
         <p>
-          Sanskaar is not directed at children under 13. If you believe a child has given us
+          Sanskar is not directed at children under 13. If you believe a child has given us
           personal information without parental consent, contact us and we will delete it.
         </p>
       </PolicySection>

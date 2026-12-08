@@ -18,12 +18,13 @@ const apps: App[] = [
     href: "https://www.dailystory.in",
   },
   {
-    name: "Sanskaar",
+    name: "Sanskar",
     description:
       "A one-stop place for the devotional needs of India's Hindu population.",
     glyph: "ॐ",
     logo: "/logos/sanskaar-logo.webp",
-    status: "Launching soon",
+    status: "Live",
+    href: "/sanskaar",
   },
 ];
 

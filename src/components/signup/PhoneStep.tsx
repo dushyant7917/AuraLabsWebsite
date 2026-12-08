@@ -3,7 +3,6 @@ import { inputBox, primaryButton } from "./styles";
 import type { SignupCopy } from "./types";
 
 type Props = {
-  email: string;
   countryCode: string;
   phoneLength: number;
   initialPhone: string;
@@ -14,7 +13,6 @@ type Props = {
 };
 
 export default function PhoneStep({
-  email,
   countryCode,
   phoneLength,
   initialPhone,
@@ -34,7 +32,7 @@ export default function PhoneStep({
   return (
     <form onSubmit={handleSubmit} className="text-center">
       <h2 className="font-display text-2xl font-semibold">{copy.phoneTitle}</h2>
-      <p className="mt-2 text-sm break-all text-white/60">{copy.phoneSubtitle(email)}</p>
+      <p className="mt-2 text-sm text-white/60">{copy.phoneSubtitle}</p>
 
       <div className="mt-8 flex items-center gap-3">
         <span className="shrink-0 rounded-full border border-white/15 bg-white/5 px-4 py-3 text-base text-white/80">

@@ -11,7 +11,7 @@ export default function RefundsAndCancellation() {
     <SanskaarLayout title="Refunds & Cancellation">
       <PolicySection title="1. Cancelling your subscription">
         <p>
-          You can cancel your Sanskaar subscription at any time from the payment method you used
+          You can cancel your Sanskar subscription at any time from the payment method you used
           to subscribe, such as UPI autopay or your payment app's subscription section. Once cancelled, you keep access until the end of the current
           billing period, and no further charges will be made.
         </p>
@@ -24,7 +24,7 @@ export default function RefundsAndCancellation() {
       <PolicySection title="2. When you are eligible for a refund">
         <p>A refund may be issued for:</p>
         <ul className="list-disc space-y-2 pl-5">
-          <li>Technical issues that prevent you from using the paid features of Sanskaar, which we cannot resolve within a reasonable time.</li>
+          <li>Technical issues that prevent you from using the paid features of Sanskar, which we cannot resolve within a reasonable time.</li>
           <li>Duplicate charges for the same subscription period.</li>
           <li>Billing errors, such as being charged the wrong amount.</li>
         </ul>
@@ -58,7 +58,7 @@ export default function RefundsAndCancellation() {
           . Please include:
         </p>
         <ul className="list-disc space-y-2 pl-5">
-          <li>The registered phone number or email on your Sanskaar account.</li>
+          <li>The registered phone number or email on your Sanskar account.</li>
           <li>The reason for the refund request.</li>
           <li>The transaction or order reference, if you have it.</li>
         </ul>

@@ -3,10 +3,16 @@ import { Link } from "react-router";
 import AuraBackdrop from "../../components/AuraBackdrop";
 import {
   COMPANY_NAME,
+  SANSKAAR_AUTH_PATH,
   SANSKAAR_PAGES,
 } from "../../components/sanskaar/config";
 
 const FEATURES = [
+  { icon: "🧑", title: "Face Reading", text: "A daily reading inspired by Mukha Samudrika, with your lucky numbers, colours and a mantra for the day." },
+  { icon: "✋", title: "Palm Reading", text: "Daily guidance inspired by Hast Samudrika, walking through the lines and mounts of the palm." },
+  { icon: "📿", title: "Jaap Counter", text: "Chant with a swipeable rudraksh mala. Pick 11, 21, 108 or your own count and resume where you left off." },
+  { icon: "📅", title: "Panchang", text: "Follow upcoming festivals, vrats, Ekadashi, Purnima and more, with tithi and puja timings." },
+  { icon: "🛎️", title: "Reminders", text: "Get alerted with a temple bell so you never miss a puja, vrat or festival." },
   { icon: "🔔", title: "Devotional Ringtones", text: "Start every call with the divine. Beautiful ringtones inspired by your favourite deities." },
   { icon: "⏰", title: "Alarm Tones", text: "Wake up peacefully to soothing chants, shlokas and temple bells." },
   { icon: "🕉️", title: "Mantras", text: "A rich collection of sacred mantras to chant, listen to and meditate with." },
@@ -17,7 +23,7 @@ const FEATURES = [
 
 export default function SanskaarHome() {
   useEffect(() => {
-    document.title = `Sanskaar | Devotional App by ${COMPANY_NAME}`;
+    document.title = `Sanskar | Devotional App by ${COMPANY_NAME}`;
   }, []);
 
   return (
@@ -27,8 +33,8 @@ export default function SanskaarHome() {
       <header className="sticky top-0 z-10 border-b border-white/5 bg-ink/70 backdrop-blur-lg">
         <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
           <a href="#top" className="flex items-center gap-3 font-display text-lg font-semibold tracking-tight">
-            <img src="/logos/sanskaar-logo.webp" alt="Sanskaar logo" className="h-9 w-9 rounded-xl object-cover" />
-            Sanskaar
+            <img src="/logos/sanskaar-logo.webp" alt="Sanskar logo" className="h-9 w-9 rounded-xl object-cover" />
+            Sanskar
           </a>
           <div className="flex items-center gap-6 text-sm text-white/70">
             <a href="#features" className="transition-colors hover:text-white">Features</a>
@@ -41,18 +47,18 @@ export default function SanskaarHome() {
         <section className="mx-auto max-w-5xl px-6 py-20 text-center sm:py-28">
           <img
             src="/logos/sanskaar-logo.webp"
-            alt="Sanskaar logo"
+            alt="Sanskar logo"
             className="mx-auto h-28 w-28 rounded-3xl object-cover shadow-[0_0_60px_-10px_rgba(255,215,0,0.5)]"
           />
-          <h1 className="text-gradient mt-8 font-display text-5xl font-semibold tracking-tight sm:text-6xl">Sanskaar</h1>
+          <h1 className="text-gradient mt-8 font-display text-5xl font-semibold tracking-tight sm:text-6xl">Sanskar</h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/60">
-            Sanskaar is a one-stop devotional app for India's Hindu community. Bring the blessings of your
+            Sanskar is a one-stop devotional app for India's Hindu community. Bring the blessings of your
             favourite gods and goddesses into everyday life with sacred sounds, mantras, bhajans and
             beautiful visuals, all in one place.
           </p>
           <div className="mt-8 flex justify-center">
             <Link
-              to="/sanskaar/signup"
+              to={SANSKAAR_AUTH_PATH}
               className="rounded-full bg-linear-to-r from-gold-dark to-gold-light px-6 py-3 text-sm font-semibold text-ink shadow-[0_0_30px_-5px_rgba(255,215,0,0.6)] transition-transform hover:scale-105"
             >
               Sign Up
@@ -91,7 +97,7 @@ export default function SanskaarHome() {
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-4">
           <div className="flex items-center gap-3 font-display text-lg font-semibold">
             <img src="/logos/sanskaar-logo.webp" alt="" className="h-8 w-8 rounded-lg object-cover" />
-            Sanskaar
+            Sanskar
           </div>
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-white/50">
             {SANSKAAR_PAGES.map((page) => (
